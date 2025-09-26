@@ -1,78 +1,68 @@
 import React from 'react';
-import { Mail, Linkedin, Twitter } from 'lucide-react';
-import regioniqLogoIcon from '@/assets/regioniq-logo-icon.png';
+import regioniqLogoFull from '@/assets/regioniq-logo-full.png';
 
 const Footer = () => {
   return (
-    <footer className="bg-bg-navy border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-4 gap-8">
-          {/* Logo & Description */}
-          <div className="md:col-span-2">
-            <div className="flex items-center space-x-3 mb-4">
-              <img src={regioniqLogoIcon} alt="RegionIQ" className="w-8 h-8" />
-              <span className="text-xl font-semibold text-ink">RegionIQ</span>
-            </div>
-            <p className="text-ink-dim leading-relaxed max-w-md">
-              AI-native subnational economic forecasts built for decision-makers. 
-              Faster updates, clearer justification, easier integration.
+    <footer className="relative bg-bg-navy border-t border-white/10 overflow-hidden">
+      {/* Subtle aurora glow at top of footer */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
+      
+      {/* Centered background logo with opacity */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <img 
+          src={regioniqLogoFull} 
+          alt=""
+          className="w-96 h-auto opacity-5"
+          aria-hidden="true"
+        />
+      </div>
+      
+      <div className="max-w-6xl mx-auto px-6 py-16 relative z-10">
+        {/* Left-aligned layout */}
+        <div className="flex flex-col items-start text-left space-y-6">
+          {/* Just the brand name - bigger */}
+          <span className="text-4xl font-bold text-white">RegionIQ</span>
+          
+          {/* Tagline */}
+          <p className="text-ink-dim text-sm max-w-md">
+            AI-native economic forecasts for regions and cities
+          </p>
+          
+          {/* Minimal links - just essentials */}
+          <div className="flex items-center space-x-8 text-sm">
+            <a 
+              href="mailto:hello@regioniq.com"
+              className="text-ink-dim hover:text-white transition-colors duration-300"
+            >
+              Contact
+            </a>
+            <span className="text-white/20">•</span>
+            <a 
+              href="#"
+              className="text-ink-dim hover:text-white transition-colors duration-300"
+            >
+              Privacy
+            </a>
+            <span className="text-white/20">•</span>
+            <a 
+              href="#"
+              className="text-ink-dim hover:text-white transition-colors duration-300"
+            >
+              Terms
+            </a>
+          </div>
+          
+          {/* Copyright */}
+          <div className="pt-6 border-t border-white/5 w-full max-w-md">
+            <p className="text-ink-dim text-xs">
+              © 2025 RegionIQ Ltd. All rights reserved.
             </p>
-            <div className="flex items-center space-x-4 mt-6">
-              <a 
-                href="#" 
-                className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-ink-dim hover:text-ink hover:bg-white/20 transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a 
-                href="#" 
-                className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-ink-dim hover:text-ink hover:bg-white/20 transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a 
-                href="mailto:hello@regioniq.com" 
-                className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-ink-dim hover:text-ink hover:bg-white/20 transition-colors"
-                aria-label="Email"
-              >
-                <Mail className="w-5 h-5" />
-              </a>
-            </div>
           </div>
-
-          {/* Links */}
-          <div>
-            <h3 className="font-semibold text-ink mb-4">Product</h3>
-            <ul className="space-y-3 text-ink-dim">
-              <li><a href="#product" className="hover:text-ink transition-colors">Features</a></li>
-              <li><a href="#how-it-works" className="hover:text-ink transition-colors">How it works</a></li>
-              <li><a href="#pricing" className="hover:text-ink transition-colors">Pricing</a></li>
-              <li><a href="#" className="hover:text-ink transition-colors">API Docs</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-ink mb-4">Company</h3>
-            <ul className="space-y-3 text-ink-dim">
-              <li><a href="#about" className="hover:text-ink transition-colors">About</a></li>
-              <li><a href="#" className="hover:text-ink transition-colors">Privacy</a></li>
-              <li><a href="#" className="hover:text-ink transition-colors">Terms</a></li>
-              <li><a href="#" className="hover:text-ink transition-colors">Contact</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-ink-dim text-sm">
-            © 2024 RegionIQ. All rights reserved.
-          </p>
-          <p className="text-ink-dim text-sm mt-4 md:mt-0">
-            Built with ❤️ for better regional insights
-          </p>
         </div>
       </div>
+      
+      {/* Optional: Subtle aurora fade at bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-bg-navy/50 to-transparent pointer-events-none" />
     </footer>
   );
 };

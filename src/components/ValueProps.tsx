@@ -1,62 +1,134 @@
-import React from 'react';
-import { MessageSquare, Brain, Workflow } from 'lucide-react';
+"use client";
 
-const ValueProps = () => {
-  const props = [
-    {
-      icon: MessageSquare,
-      title: "Query-driven forecasting",
-      description: "Ask a question, get a forecast with context. Natural language queries return structured insights with confidence intervals."
-    },
-    {
-      icon: Brain,
-      title: "Explainable by design",
-      description: "Each figure ships with rationale & sources. Understand the 'why' behind every prediction with transparent methodology."
-    },
-    {
-      icon: Workflow,
-      title: "Built for workflows",
-      description: "Exports, API, and Slack/Teams share cards. Integrate seamlessly into your existing decision-making processes."
-    }
-  ];
+import React, { useState } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { EarlyAccessForm } from "@/components/early-access-form";
 
+export default function DashboardProof() {
+  const [open, setOpen] = React.useState(false);
+  
   return (
-    <section id="product" className="py-20 bg-gradient-to-b from-bg-navy to-bg-navy/90">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16 animate-fade-in-up">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-balance">
-            Forecasting that fits your workflow
+    <section
+      id="dashboard-proof"
+      className="relative py-20 bg-gradient-to-b from-bg-navy/90 to-bg-navy"
+    >
+      {/* soft aurora glow behind the frame */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <div className="absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full blur-3xl opacity-30 bg-brand-3/30" />
+        <div className="absolute -bottom-24 -right-24 h-[520px] w-[520px] rounded-full blur-3xl opacity-30 bg-brand-4/30" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Heading */}
+        <div className="text-center mb-12">
+          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-ink">
+            The dashboard for high-stakes calls
           </h2>
-          <p className="text-xl text-ink-dim max-w-3xl mx-auto">
-            Purpose-built for professionals who need reliable regional insights without the overhead.
+          <p className="mt-4 text-lg text-ink-dim">
+            Decision-ready regional forecasts — one screen, live, explainable.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {props.map((prop, index) => {
-            const Icon = prop.icon;
-            return (
-              <div 
-                key={index}
-                className="glass-card p-8 rounded-2xl hover:bg-white/10 transition-all duration-300 animate-fade-in-up"
-                style={{ animationDelay: `${index * 200}ms` }}
-              >
-                <div className="w-14 h-14 mb-6 rounded-xl accent-gradient flex items-center justify-center">
-                  <Icon className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-xl font-semibold mb-4 text-ink">
-                  {prop.title}
-                </h3>
-                <p className="text-ink-dim leading-relaxed">
-                  {prop.description}
-                </p>
+        {/* Stylised screenshot frame */}
+        <div className="relative flex justify-center group">
+          {/* Live indicator - subtle but powerful */}
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 backdrop-blur-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+            </span>
+            <span className="text-xs font-medium text-green-400">Live Dashboard</span>
+          </div>
+
+          {/* gradient border wrapper */}
+          <div className="relative p-[1px] rounded-3xl bg-gradient-to-r from-brand-3/40 to-brand-4/40">
+            {/* glassy container with subtle animation */}
+            <div className="relative rounded-3xl overflow-hidden bg-bg-navy/70 backdrop-blur-xl glass-card shadow-premium">
+              {/* Animated gradient sweep - subtle movement catches the eye */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -skew-x-12 animate-shimmer" />
               </div>
-            );
-          })}
+              
+              {/* overlay gradient to keep screenshot on-brand */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-brand-3/10 via-transparent to-brand-4/10 pointer-events-none" />
+              
+              {/* Dashboard image */}
+              <img
+                src="/dashboard.png"
+                alt="RegionIQ dashboard preview - real-time regional intelligence"
+                className="block w-full h-auto relative z-10"
+              />
+
+              {/* Subtle reflection effect at bottom - premium feel */}
+              <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-bg-navy/50 to-transparent pointer-events-none" />
+            </div>
+
+            {/* outer glow */}
+            <div className="absolute -inset-4 -z-10 rounded-3xl blur-2xl bg-gradient-to-r from-brand-3/20 to-brand-4/20" />
+          </div>
         </div>
+
+        {/* Enhanced proof points with ONS highlight */}
+        <ul className="mt-10 flex flex-col items-center gap-3 text-ink-dim">
+          <li className="flex items-center gap-2 text-base">
+            <CheckCircle2 className="h-5 w-5 text-brand-3 flex-shrink-0" />
+            <span>Built for £m–£bn decisions across CRE, retail, and infra.</span>
+          </li>
+          <li className="flex items-center gap-2 text-base">
+            <CheckCircle2 className="h-5 w-5 text-brand-4 flex-shrink-0" />
+            <span>
+              Powered by <span className="font-bold text-ink border-b border-ink/30">ONS</span> (Office for National Statistics) — structured into one live view.
+            </span>
+          </li>
+        </ul>
+
+        {/* Key positioning statement - BIG and below bullets */}
+        <div className="text-center mt-10">
+          <p className="text-2xl lg:text-3xl font-semibold text-ink">
+            The first forecasting tool where the refresh cycle matches the speed of your decisions.
+          </p>
+        </div>
+
+        {/* CTA Button - white rectangular style matching other buttons */}
+        <div className="mt-8 flex justify-center">
+          <Button 
+            size="lg"
+            onClick={() => setOpen(true)}
+            className="px-8 py-3 bg-white text-bg-navy font-semibold rounded-lg hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl"
+          >
+            See Demo
+          </Button>
+        </div>
+        
+        {/* Modal with backdrop - identical to navbar */}
+        {open && (
+          <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
+            {/* Backdrop with aurora tint */}
+            <div 
+              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+              onClick={() => setOpen(false)}
+            >
+              {/* Subtle aurora effect in backdrop */}
+              <div className="absolute inset-0 opacity-20">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-purple-500/20 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-t from-cyan-500/20 via-transparent to-transparent" />
+              </div>
+            </div>
+            
+            {/* Form container */}
+            <div className="relative">
+              <EarlyAccessForm 
+                onClose={() => setOpen(false)} 
+                onSuccess={() => setOpen(false)} 
+              />
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
-};
-
-export default ValueProps;
+}
