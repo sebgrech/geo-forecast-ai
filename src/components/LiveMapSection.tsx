@@ -112,6 +112,8 @@ const LiveMapSection = () => {
                   className="shadow-inner"
                   interactive={false}
                   onMapLoad={handleMapLoad}
+                  bigCursor={true}
+                  bigCursorLabel="Hover regions"
                 />
               </div>
             </div>

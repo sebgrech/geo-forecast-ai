@@ -24,7 +24,7 @@ const FinalCTA = () => {
                 Get Early Access
               </Button>
               <Button variant="hero-outline" size="xl" className="min-w-48">
-                Book a Demo
+                Get Early Access
               </Button>
             </div>
 

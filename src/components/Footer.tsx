@@ -17,15 +17,15 @@ const Footer = () => {
         />
       </div>
       
-      <div className="max-w-6xl mx-auto px-6 py-16 relative z-10">
-        {/* Left-aligned layout */}
+      <div className="px-6 py-16 relative z-10">
+        {/* Left-aligned layout - no max-width or centering */}
         <div className="flex flex-col items-start text-left space-y-6">
           {/* Just the brand name - bigger */}
           <span className="text-4xl font-bold text-white">RegionIQ</span>
           
-          {/* Tagline */}
-          <p className="text-ink-dim text-sm max-w-md">
-            AI-native economic forecasts for regions and cities
+          {/* Updated tagline */}
+          <p className="text-sm body-copy">
+            Faster, clearer forecasts for regions and cities — powered by live data & AI
           </p>
           
           {/* Minimal links - just essentials */}
@@ -53,7 +53,7 @@ const Footer = () => {
           </div>
           
           {/* Copyright */}
-          <div className="pt-6 border-t border-white/5 w-full max-w-md">
+          <div className="pt-6 border-t border-white/5 w-full">
             <p className="text-ink-dim text-xs">
               © 2025 RegionIQ Ltd. All rights reserved.
             </p>

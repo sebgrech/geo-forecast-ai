@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 const ParallaxTextReveal: React.FC = () => {
   const [progress, setProgress] = useState(0);
   const [idx, setIdx] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const slotViewportRef = useRef<HTMLSpanElement | null>(null);
@@ -22,24 +23,34 @@ const ParallaxTextReveal: React.FC = () => {
   const ROW_EM = 1.18;            // enough for descenders
   const BASELINE_NUDGE_EM = 0.10; // drop the slot slightly
   const SLOT_X_NUDGE_CH = 0.08;   // space after "gives"
-  const WIDTH_PAD_PX = 12;        // base buffer
+  const WIDTH_PAD_PX = 20;        // increased buffer for Property
 
   // only nudge Property
   const xNudgesCh: Record<string, number> = { Property: 0.28 };
 
-  // Simpler scroll handling - reveal text as section enters and stays visible
+  // Check for mobile viewport
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  // Balanced: Nice staggered reveal that completes when section is centered
   useEffect(() => {
     const onScroll = () => {
       if (!sectionRef.current) return;
       const rect = sectionRef.current.getBoundingClientRect();
       const wh = window.innerHeight;
       
-      // Start revealing when section is 50% visible
-      const triggerPoint = wh * 0.5;
+      // Start revealing when section is 70% visible
+      const triggerPoint = wh * 0.7;
       
       if (rect.top < triggerPoint) {
-        // Calculate progress from 0 to 1 over a shorter scroll distance
-        const scrollDistance = wh * 0.8; // Reveal completes in 80% of viewport height
+        // Complete reveal over 60% of viewport height for balanced staggering
+        const scrollDistance = wh * 0.6;
         const p = Math.min(1, (triggerPoint - rect.top) / scrollDistance);
         setProgress(p);
       } else {
@@ -91,7 +102,7 @@ const ParallaxTextReveal: React.FC = () => {
     m.textContent = "0";
     const chPx = m.getBoundingClientRect().width || 0; // width of 1ch
     const maxNudgeCh = Math.max(0, ...Object.values(xNudgesCh));
-    const rightPadCh = maxNudgeCh + 0.20;              // small safety
+    const rightPadCh = maxNudgeCh + 0.35;              // increased safety margin
     const rightPadPx = rightPadCh * chPx;
 
     // set fixed content width and internal right padding so nudged text never clips
@@ -121,12 +132,13 @@ const ParallaxTextReveal: React.FC = () => {
     slotStackRef.current.style.transform = `translateY(-${idx * rowPx}px)`;
   }, [idx, rowPx]);
 
-  // reveal with smooth easing
+  // reveal with smooth easing - balanced staggering
   const eased = Math.min(Math.max((progress - HOLD) / (1 - HOLD), 0), 1);
   const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
   const reveal = easeOutCubic(eased);
   const getOpacity = (i: number) => {
-    const wordsToReveal = Math.floor(reveal * allWords.length * 1.02);
+    // Balanced staggering - nice word-by-word reveal
+    const wordsToReveal = Math.floor(reveal * allWords.length * 1.05);
     // Once revealed, stay at full opacity
     return i < wordsToReveal ? 1 : 0.25;
   };
@@ -157,10 +169,14 @@ const ParallaxTextReveal: React.FC = () => {
               </span>
             ))}
 
-            {/* SLOT — baseline-perfect, padded on the right, and token-specific x-nudges */}
+            {/* SLOT — responsive: own line on mobile with zero vertical offset */}
             <span
-              className="inline-block align-baseline"
-              style={{ position: "relative", top: `${BASELINE_NUDGE_EM}em` }}
+              className={`${isMobile ? 'block' : 'inline-block'} align-baseline`}
+              style={{ 
+                position: isMobile ? "static" : "relative", 
+                top: isMobile ? 0 : `${BASELINE_NUDGE_EM}em`,
+                marginTop: isMobile ? "0.75rem" : 0,
+              }}
             >
               <span
                 ref={slotViewportRef}
@@ -171,6 +187,7 @@ const ParallaxTextReveal: React.FC = () => {
                   opacity: getOpacity(slotIndex),
                   transform: `translateY(${getOpacity(slotIndex) === 1 ? 0 : 12}px)`,
                   boxSizing: "content-box",
+                  verticalAlign: isMobile ? "baseline" : "baseline",
                 }}
               >
                 <span
@@ -181,10 +198,10 @@ const ParallaxTextReveal: React.FC = () => {
                   {audiences.map((aud, k) => (
                     <span
                       key={`aud-${k}`}
-                      className="block whitespace-nowrap"
+                      className="block whitespace-nowrap text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold"
                       style={{
                         lineHeight: `${ROW_EM}em`,
-                        transform: `translateX(${(xNudgesCh[aud] ?? 0)}ch)`,
+                        transform: isMobile ? "translateX(0)" : `translateX(${(xNudgesCh[aud] ?? 0)}ch)`,
                         background: "linear-gradient(135deg, #7209B7 0%, #6FFFE9 100%)",
                         WebkitBackgroundClip: "text",
                         WebkitTextFillColor: "transparent",

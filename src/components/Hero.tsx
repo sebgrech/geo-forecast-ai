@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import MapboxMap from './MapboxMap';
 import { EarlyAccessForm } from './early-access-form';
-import '../hero.css'; // Go up one level from components/ to src/
+import '../hero.css';
 
 const Hero = () => {
   const [hoveredRegion, setHoveredRegion] = useState(null);
@@ -76,8 +76,8 @@ const Hero = () => {
 
   return (
     <>
-      {/* Added negative margin-top to move entire hero section up */}
-      <section className="relative min-h-screen flex items-start -mt-8 pt-0 overflow-hidden bg-gradient-to-b from-bg-navy via-bg-navy/95 to-bg-navy/90">
+      {/* Hero section with responsive padding-top: tight on desktop, spacious on mobile */}
+      <section className="relative min-h-[78vh] sm:min-h-[84vh] lg:min-h-[92vh] flex items-start pt-24 lg:pt-0 overflow-hidden bg-gradient-to-b from-bg-navy via-bg-navy/95 to-bg-navy/90">
         {/* Aurora Borealis animated background - FULL WIDTH */}
         <div className="fixed inset-0 pointer-events-none z-0">
           {/* Aurora gradients with slow, smooth animations */}
@@ -98,7 +98,7 @@ const Hero = () => {
             <div className="absolute top-0 left-[90%] w-px h-full bg-gradient-to-b from-transparent via-purple-400/50 to-transparent animate-streak-2" />
           </div>
           
-          {/* Animated floating particles - more visible and slightly bigger */}
+          {/* Animated floating particles */}
           <div className="absolute inset-0">
             <div className="absolute top-[10%] left-[5%] w-1.5 h-1.5 bg-white/60 rounded-full animate-particle-float-1" />
             <div className="absolute top-[25%] left-[12%] w-1 h-1 bg-cyan-400/50 rounded-full animate-particle-float-3" />
@@ -133,14 +133,13 @@ const Hero = () => {
           </div>
         </div>
         
-        {/* Added pt-4 to add a bit of padding from top while keeping everything moved up */}
-        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 pt-4 pb-0">
+        {/* Main content container - restored minimal top padding */}
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 pt-0 pb-4 sm:pb-6 lg:pb-8">
           <div className="grid lg:grid-cols-[1fr_1.2fr] gap-8 xl:gap-16 items-center">
             
             {/* Left Column - Content */}
-            {/* Restored original space-y-10 for proper breathing room between sections */}
-            <div className="space-y-10 lg:pl-8 relative z-20">
-              {/* Badge - Changed to white */}
+            <div className="space-y-8 lg:pl-8 relative z-20">
+              {/* Badge */}
               <div className="animate-fade-in-up">
                 <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white border border-white/20 backdrop-blur-sm">
                   <span className="w-2 h-2 bg-white rounded-full animate-pulse mr-2" />
@@ -149,10 +148,9 @@ const Hero = () => {
               </div>
               
               {/* Main heading */}
-              <div className="animate-fade-in-up animation-delay-100">
-                <h1 className="text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold leading-[1.1] tracking-tight">
-                  <span className="block">Smarter</span>
-                  <span className="block">subnational</span>
+              <div className="animate-fade-in-up animation-delay-100 mt-3 sm:mt-2 lg:mt-0">
+                <h1 className="text-5xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-7xl font-bold leading-[1.1] tracking-tight">
+                  <span className="block mt-2">Smarter</span>
                   <span className="block">
                     <span className="relative inline-block min-w-[200px] lg:min-w-[280px]">
                       <span className="text-white">
@@ -164,23 +162,23 @@ const Hero = () => {
                     </span>
                     <span className="text-gradient ml-2">forecasts</span>
                   </span>
-                  <span className="block text-ink-dim text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl mt-2">
+                  <span className="block text-ink-dim text-4xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-6xl mt-2">
                     Built for decision-makers.
                   </span>
                 </h1>
               </div>
               
-              {/* Updated Description */}
+              {/* Description */}
               <div className="animate-fade-in-up animation-delay-200">
-                <p className="text-lg xl:text-xl text-ink-dim leading-relaxed max-w-lg">
-                  Historical data and forecasts for regions and cities.
+                <p className="text-xl xl:text-2xl body-copy">
+                  Historical data and forecasts for countries, regions and cities.
                   <span className="text-ink font-medium"> Faster to update</span>,
                   <span className="text-ink font-medium"> easier to use</span>,
                   <span className="text-ink font-medium"> built for high-stakes calls</span>.
                 </p>
               </div>
               
-              {/* Single CTA Button */}
+              {/* CTA Button */}
               <div className="animate-fade-in-up animation-delay-300">
                 <Button 
                   variant="hero" 
@@ -196,7 +194,7 @@ const Hero = () => {
                 </Button>
               </div>
               
-              {/* Live Metrics with staggered animation */}
+              {/* Live Metrics */}
               <div className="animate-fade-in-up animation-delay-400">
                 <div className="flex items-center gap-8 relative">
                   {/* Scanning line effect */}
@@ -232,28 +230,19 @@ const Hero = () => {
                     <div className="text-xs text-ink-dim uppercase tracking-wider">Forecast Horizon</div>
                   </div>
                 </div>
-                
-                {/* Real-time data pulse indicator */}
-                {/* Restored mt-8 for proper spacing */}
-                <div className="mt-8 flex items-center gap-3">
-                  <div className="relative">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-ping absolute" />
-                    <div className="w-2 h-2 bg-green-500 rounded-full" />
-                  </div>
-                  <span className="text-xs text-ink-dim">Live data streaming</span>
-                </div>
               </div>
             </div>
             
-            {/* Right Column - Map */}
-            <div className="relative animate-scale-in animation-delay-400 z-10">
-              {/* Restored original map heights */}
-              <div className="h-[800px] lg:h-[900px] xl:h-[1000px] w-full">
+            {/* Right Column - Map - HIDDEN on mobile, visible on desktop with original responsive heights */}
+            <div className="relative animate-scale-in animation-delay-400 z-10 hidden lg:block">
+              <div className="lg:h-[820px] xl:h-[860px] 2xl:h-[900px] w-full">
                 <MapboxMap 
                   id="hero-map"
                   className=""
                   interactive={false}
                   enable3D={true}
+                  bigCursor={true}
+                  bigCursorLabel="Explore forecasts"
                 />
               </div>
               {/* Aurora glow effect behind the map */}

@@ -571,7 +571,7 @@ export function EarlyAccessForm({ onSuccess, onClose }: { onSuccess?: () => void
       </button>
 
       <div className="p-6 space-y-4 pt-8 relative">
-        <h2 className="text-xl font-semibold text-gray-900">Request Early Access</h2>
+        <h2 className="text-xl font-semibold text-gray-900">Get Early Access</h2>
 
         {/* Contact Details Section */}
         <div className="space-y-3">
@@ -711,7 +711,7 @@ export function EarlyAccessForm({ onSuccess, onClose }: { onSuccess?: () => void
           className="w-full rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 py-2.5 text-white font-medium hover:from-purple-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200 text-sm"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Submitting..." : "Submit"}
+          {isSubmitting ? "Submitting..." : "Get Early Access"}
         </Button>
       </div>
     </form>

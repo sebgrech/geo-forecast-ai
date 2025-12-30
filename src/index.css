@@ -188,6 +188,11 @@
   .text-measure {
     max-width: 65ch;
   }
+
+  /* Enterprise body copy: consistent measure + comfortable leading */
+  .body-copy {
+    @apply text-ink-dim leading-relaxed text-measure;
+  }
   
   /* Magnetic hover effect for interactive elements */
   .magnetic-hover {
@@ -323,4 +328,14 @@
 *:focus-visible {
   outline: 2px solid hsl(283 92% 38% / 0.5);
   outline-offset: 2px;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* Big cursor mode: only hide the system cursor inside opted-in areas */
+[data-big-cursor="true"],
+[data-big-cursor="true"] * {
+  cursor: none !important;
 }

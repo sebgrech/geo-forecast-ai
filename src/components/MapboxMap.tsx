@@ -1,9 +1,8 @@
-
-// MAPBOX
-
+// src/components/MapboxMap.tsx
 import React, { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { applyOverrides } from "@/data/overrides";
 
 interface MapboxMapProps {
   id?: string;
@@ -11,10 +10,13 @@ interface MapboxMapProps {
   interactive?: boolean;
   onMapLoad?: (map: mapboxgl.Map) => void;
   enable3D?: boolean;
+  bigCursor?: boolean;
+  bigCursorLabel?: string;
+  fitPadding?: number | { top: number; bottom: number; left: number; right: number };
+  fitMaxZoom?: number;
 }
 
-// Replace with your Mapbox token
-mapboxgl.accessToken = "pk.eyJ1IjoiYXprYWJhciIsImEiOiJjbWVyNGowbHowMmNlMnJzYTcxcWZid2U3In0.OdRWeGaLdRMxp_c5e4frJQ";
+mapboxgl.accessToken = "X - removed"; // replace with real token
 
 const MapboxMap: React.FC<MapboxMapProps> = ({
   id = "riq-map",
@@ -22,6 +24,10 @@ const MapboxMap: React.FC<MapboxMapProps> = ({
   interactive = false,
   onMapLoad,
   enable3D = true,
+  bigCursor = false,
+  bigCursorLabel,
+  fitPadding,
+  fitMaxZoom,
 }) => {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -37,7 +43,6 @@ const MapboxMap: React.FC<MapboxMapProps> = ({
   useEffect(() => {
     if (!mapContainer.current || map.current) return;
 
-    // Initialize map with a minimal style and 3D capabilities
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
       style: {
@@ -47,266 +52,163 @@ const MapboxMap: React.FC<MapboxMapProps> = ({
           {
             id: "background",
             type: "background",
-            paint: {
-              "background-color": "transparent"
-            }
-          }
-        ]
+            paint: { "background-color": "transparent" },
+          },
+        ],
       },
       center: [-2, 54.5],
       zoom: 5.2,
-      pitch: enable3D ? 35 : 0, // Add pitch for 3D effect
-      bearing: enable3D ? -10 : 0, // Slight rotation for better 3D view
+      pitch: enable3D ? 35 : 0,
+      bearing: enable3D ? -10 : 0,
       interactive: false,
       attributionControl: false,
-      dragPan: false,
-      scrollZoom: false,
-      doubleClickZoom: false,
-      touchZoom: false,
-      touchRotate: false,
-      keyboard: false,
-      dragRotate: false,
-      pitchWithRotate: false,
     });
 
     map.current.on("load", () => {
       if (onMapLoad) onMapLoad(map.current!);
 
-      // Load the GeoJSON data
       fetch("/ITL1_forecast.geojson")
-        .then(response => response.json())
-        .then(data => {
-          // Add GeoJSON source
+        .then((r) => r.json())
+        .then((raw) => {
+          const data = applyOverrides(raw);
+
           map.current!.addSource("uk-regions", {
             type: "geojson",
-            data: data,
-            generateId: true
+            data,
+            generateId: true,
           });
 
-          // Layer 1: Deep shadow for 3D depth
-          if (enable3D) {
-            map.current!.addLayer({
-              id: "uk-regions-shadow-deep",
-              type: "fill",
-              source: "uk-regions",
-              paint: {
-                "fill-color": "#000000",
-                "fill-opacity": 0.3,
-                "fill-translate": [6, 6],
-                "fill-translate-anchor": "map"
-              }
-            });
+          const colorByGVA: any = [
+            "case",
+            ["boolean", ["feature-state", "hover"], false],
+            "#5b63e8",
+            [
+              "interpolate",
+              ["linear"],
+              ["to-number", ["get", "GVA"]],
+              0, "#b8c5fc",
+              100000, "#98a8fa",
+              200000, "#7884f3",
+              300000, "#5b63e8",
+              450000, "#4a42db",
+              600000, "#362e9f",
+            ],
+          ];
 
-            // Layer 2: Mid shadow
-            map.current!.addLayer({
-              id: "uk-regions-shadow-mid",
-              type: "fill",
-              source: "uk-regions",
-              paint: {
-                "fill-color": "#1e1b4b",
-                "fill-opacity": 0.2,
-                "fill-translate": [3, 3],
-                "fill-translate-anchor": "map"
-              }
-            });
-          }
-
-          // Layer 3: Main fill with extrusion effect
           if (enable3D) {
             map.current!.addLayer({
               id: "uk-regions-extrusion",
               type: "fill-extrusion",
               source: "uk-regions",
               paint: {
-                "fill-extrusion-color": [
-                  "case",
-                  ["boolean", ["feature-state", "hover"], false],
-                  "#818cf8",
-                  [
-                    "interpolate",
-                    ["linear"],
-                    ["get", "chained_gva_mn_gbp"],
-                    0, "#e0e7ff",
-                    10000, "#c7d2fe",
-                    50000, "#a5b4fc",
-                    100000, "#818cf8",
-                    200000, "#6366f1",
-                    300000, "#4f46e5"
-                  ]
-                ],
+                "fill-extrusion-color": colorByGVA,
                 "fill-extrusion-height": [
-                  "case",
-                  ["boolean", ["feature-state", "hover"], false],
-                  15000,
-                  [
-                    "interpolate",
-                    ["linear"],
-                    ["get", "chained_gva_mn_gbp"],
-                    0, 2000,
-                    50000, 5000,
-                    100000, 8000,
-                    200000, 10000,
-                    300000, 12000
-                  ]
+                  "interpolate",
+                  ["linear"],
+                  ["to-number", ["get", "GVA"]],
+                  0, 2000,
+                  100000, 5000,
+                  200000, 8000,
+                  400000, 12000,
+                  600000, 15000,
                 ],
                 "fill-extrusion-base": 0,
-                "fill-extrusion-opacity": 0.9
-              }
+                "fill-extrusion-opacity": 0.9,
+              },
             });
           } else {
-            // Fallback to regular fill if 3D is disabled
             map.current!.addLayer({
               id: "uk-regions-fill",
               type: "fill",
               source: "uk-regions",
               paint: {
-                "fill-color": [
-                  "case",
-                  ["boolean", ["feature-state", "hover"], false],
-                  "#818cf8",
-                  [
-                    "interpolate",
-                    ["linear"],
-                    ["get", "chained_gva_mn_gbp"],
-                    0, "#e0e7ff",
-                    10000, "#c7d2fe",
-                    50000, "#a5b4fc",
-                    100000, "#818cf8",
-                    200000, "#6366f1",
-                    300000, "#4f46e5"
-                  ]
-                ],
+                "fill-color": colorByGVA,
                 "fill-opacity": [
                   "case",
                   ["boolean", ["feature-state", "hover"], false],
                   0.95,
-                  0.85
-                ]
-              }
+                  0.85,
+                ],
+              },
             });
           }
 
-          // Layer 4: Highlight edge for depth
-          map.current!.addLayer({
-            id: "uk-regions-highlight",
-            type: "line",
-            source: "uk-regions",
-            paint: {
-              "line-color": "#ffffff",
-              "line-width": [
-                "case",
-                ["boolean", ["feature-state", "hover"], false],
-                1.5,
-                0.5
-              ],
-              "line-opacity": 0.4,
-              "line-blur": 0.5
-            }
-          });
-
-          // Layer 5: Strong outline
           map.current!.addLayer({
             id: "uk-regions-outline",
             type: "line",
             source: "uk-regions",
             paint: {
-              "line-color": [
-                "case",
-                ["boolean", ["feature-state", "hover"], false],
-                "#4338ca",
-                "#312e81"
-              ],
-              "line-width": [
-                "case",
-                ["boolean", ["feature-state", "hover"], false],
-                2.5,
-                1.5
-              ],
-              "line-opacity": 0.8
-            }
+              "line-color": "#1a1847",
+              "line-width": 1.2,
+              "line-opacity": 0.8,
+            },
           });
 
-          // Fit map to UK bounds
           const bounds = new mapboxgl.LngLatBounds();
           data.features.forEach((feature: any) => {
             if (feature.geometry.type === "Polygon") {
-              feature.geometry.coordinates[0].forEach((coord: number[]) => {
-                bounds.extend(coord as [number, number]);
-              });
+              feature.geometry.coordinates[0].forEach((coord: number[]) =>
+                bounds.extend(coord as [number, number])
+              );
             } else if (feature.geometry.type === "MultiPolygon") {
-              feature.geometry.coordinates.forEach((polygon: any) => {
-                polygon[0].forEach((coord: number[]) => {
-                  bounds.extend(coord as [number, number]);
-                });
-              });
+              feature.geometry.coordinates.forEach((polygon: any) =>
+                polygon[0].forEach((coord: number[]) =>
+                  bounds.extend(coord as [number, number])
+                )
+              );
             }
           });
-          
           map.current!.fitBounds(bounds, {
-            padding: { top: 80, bottom: 80, left: 80, right: 80 },
-            maxZoom: enable3D ? 5.5 : 5.8
+            padding:
+              fitPadding ??
+              ({ top: 80, bottom: 80, left: 80, right: 80 } as const),
+            maxZoom: fitMaxZoom ?? (enable3D ? 5.5 : 5.8),
           });
 
-          // Variables to track hover state
           let hoveredFeatureId: string | number | undefined = null;
-
-          // Determine which layer to listen to based on 3D mode
           const hoverLayer = enable3D ? "uk-regions-extrusion" : "uk-regions-fill";
 
-          // Mouse move handler
           map.current!.on("mousemove", hoverLayer, (e: any) => {
-            map.current!.getCanvas().style.cursor = "pointer";
+            map.current!.getCanvas().style.cursor = bigCursor ? "none" : "pointer";
+            if (!e.features?.length) return;
 
-            if (e.features && e.features.length > 0) {
-              // Remove previous hover state
-              if (hoveredFeatureId !== null) {
-                map.current!.setFeatureState(
-                  { source: "uk-regions", id: hoveredFeatureId },
-                  { hover: false }
-                );
-              }
-
-              const feature = e.features[0];
-              hoveredFeatureId = feature.id;
-
-              // Set hover state on new feature
-              if (hoveredFeatureId !== undefined) {
-                map.current!.setFeatureState(
-                  { source: "uk-regions", id: hoveredFeatureId },
-                  { hover: true }
-                );
-              }
-
-              const props = feature.properties;
-              const region = props.ITL125NM || props.ITL121NM || "Unknown Region";
-              const gvaRaw = props.chained_gva_mn_gbp || props.gva || props.GVA;
-              const gva = gvaRaw
-                ? `£${Number(gvaRaw).toLocaleString(undefined, {
-                    maximumFractionDigits: 0,
-                  })}m`
-                : "Data not available";
-              
-              const employment = props.employment_rate 
-                ? `${props.employment_rate}%`
-                : props.employment
-                ? `${props.employment}%`
-                : undefined;
-
-              setTooltip({
-                x: e.point.x,
-                y: e.point.y,
-                region,
-                gva,
-                employment
-              });
+            if (hoveredFeatureId !== null) {
+              map.current!.setFeatureState(
+                { source: "uk-regions", id: hoveredFeatureId },
+                { hover: false }
+              );
             }
+
+            const feature = e.features[0];
+            hoveredFeatureId = feature.id;
+
+            if (hoveredFeatureId !== undefined) {
+              map.current!.setFeatureState(
+                { source: "uk-regions", id: hoveredFeatureId },
+                { hover: true }
+              );
+            }
+
+            const p = feature.properties || {};
+            const region = p.RegionName || "Unknown Region";
+            const gvaRaw = p.GVA || p.chained_gva_mn_gbp || p.nominal_gva_mn_gbp;
+            const gva = gvaRaw
+              ? `£${(Number(gvaRaw) / 1000).toLocaleString(undefined, {
+                  maximumFractionDigits: 0,
+                })}bn`
+              : "Data not available";
+
+            setTooltip({
+              x: e.point.x,
+              y: e.point.y,
+              region,
+              gva,
+              employment: p.Employment,
+            });
           });
 
-          // Mouse leave handler
           map.current!.on("mouseleave", hoverLayer, () => {
-            map.current!.getCanvas().style.cursor = "";
-            
-            // Remove hover state
+            map.current!.getCanvas().style.cursor = bigCursor ? "none" : "";
             if (hoveredFeatureId !== null) {
               map.current!.setFeatureState(
                 { source: "uk-regions", id: hoveredFeatureId },
@@ -314,13 +216,10 @@ const MapboxMap: React.FC<MapboxMapProps> = ({
               );
               hoveredFeatureId = null;
             }
-            
             setTooltip(null);
           });
         })
-        .catch(error => {
-          console.error("Error loading GeoJSON:", error);
-        });
+        .catch((err) => console.error("Error loading GeoJSON:", err));
     });
 
     return () => {
@@ -329,41 +228,31 @@ const MapboxMap: React.FC<MapboxMapProps> = ({
         map.current = null;
       }
     };
-  }, [interactive, onMapLoad, enable3D]);
+  }, [interactive, onMapLoad, enable3D, bigCursor, fitPadding, fitMaxZoom]);
 
   return (
     <>
-      {/* Map container - no wrapper, just the map */}
-      <div 
-        ref={mapContainer} 
-        id={id} 
+      <div
+        ref={mapContainer}
+        id={id}
+        data-big-cursor={bigCursor ? "true" : undefined}
+        data-big-cursor-label={bigCursorLabel}
         className={`w-full h-full ${className}`}
-        style={{ 
-          background: 'transparent',
-        }}
+        style={{ background: "transparent" }}
       />
 
-      {/* Hide Mapbox controls */}
-      <style dangerouslySetInnerHTML={{
-        __html: `
-          .mapboxgl-ctrl-logo,
-          .mapboxgl-ctrl-attrib,
-          .mapboxgl-ctrl {
-            display: none !important;
-          }
-          .mapboxgl-canvas {
-            outline: none !important;
-            border-radius: 0 !important;
-          }
-          .mapboxgl-map {
-            font-family: inherit !important;
-            background: transparent !important;
-          }
-          #${id} {
-            background: transparent !important;
-          }
-        `
-      }} />
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .mapboxgl-ctrl-logo,
+            .mapboxgl-ctrl-attrib,
+            .mapboxgl-ctrl { display: none !important; }
+            .mapboxgl-canvas { outline: none !important; border-radius: 0 !important; }
+            .mapboxgl-map { font-family: inherit !important; background: transparent !important; }
+            #${id} { background: transparent !important; }
+          `,
+        }}
+      />
 
       {tooltip && (
         <div
@@ -379,11 +268,17 @@ const MapboxMap: React.FC<MapboxMapProps> = ({
           </p>
           <div className="mt-1 space-y-0.5">
             <p className="text-xs text-gray-600 dark:text-gray-300">
-              GVA (chained): <span className="font-medium text-gray-900 dark:text-white">{tooltip.gva}</span>
+              GVA (2024):{" "}
+              <span className="font-medium text-gray-900 dark:text-white">
+                {tooltip.gva}
+              </span>
             </p>
             {tooltip.employment && (
               <p className="text-xs text-gray-600 dark:text-gray-300">
-                Employment: <span className="font-medium text-gray-900 dark:text-white">{tooltip.employment}</span>
+                Employment:{" "}
+                <span className="font-medium text-gray-900 dark:text-white">
+                  {tooltip.employment}
+                </span>
               </p>
             )}
           </div>
