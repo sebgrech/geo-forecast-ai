@@ -61,16 +61,16 @@ export default function DashboardProof() {
               <Tooltip delayDuration={150}>
                 <TooltipTrigger asChild>
                   <div className="relative" data-big-cursor="true">
-                    <picture>
+              <picture>
                       {/* Desktop: updated high-res dashboard */}
                       <source media="(min-width: 768px)" srcSet="/dashboardupdated.png" />
-                      {/* Mobile: zoomed crop showing just the key metrics */}
-                      <img
-                        src="/dashboard-mobile.png"
+                {/* Mobile: zoomed crop showing just the key metrics */}
+                <img
+                  src="/dashboard-mobile.png"
                         alt="RegionIQ dashboard preview - decision-grade economic forecasting"
-                        className="block w-full h-auto relative z-10"
-                      />
-                    </picture>
+                  className="block w-full h-auto relative z-10"
+                />
+              </picture>
 
                     {/* Tooltip hotspot */}
                     <div className="absolute top-[18%] right-[14%] z-20">

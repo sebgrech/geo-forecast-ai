@@ -188,7 +188,7 @@
   .text-measure {
     max-width: 65ch;
   }
-
+  
   /* Enterprise body copy: consistent measure + comfortable leading */
   .body-copy {
     @apply text-ink-dim leading-relaxed text-measure;
