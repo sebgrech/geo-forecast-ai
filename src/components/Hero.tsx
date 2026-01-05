@@ -21,8 +21,8 @@ const Hero = () => {
     const timer = setTimeout(() => {
       const interval = setInterval(() => {
         setCounters(prev => ({
-          regions: Math.min(prev.regions + 1, 12),
-          indicators: Math.min(prev.indicators + 50, 500)
+          regions: Math.min(prev.regions + 6, 600),
+          indicators: Math.min(prev.indicators + 250, 5000)
         }));
       }, 50);
       
@@ -77,7 +77,7 @@ const Hero = () => {
   return (
     <>
       {/* Hero section with responsive padding-top: tight on desktop, spacious on mobile */}
-      <section className="relative min-h-[78vh] sm:min-h-[84vh] lg:min-h-[92vh] flex items-start pt-24 lg:pt-0 overflow-hidden bg-gradient-to-b from-bg-navy via-bg-navy/95 to-bg-navy/90">
+      <section className="relative min-h-[64vh] sm:min-h-[70vh] lg:min-h-[76vh] flex items-start pt-24 lg:pt-0 overflow-hidden bg-gradient-to-b from-bg-navy via-bg-navy/95 to-bg-navy/90">
         {/* Aurora Borealis animated background - FULL WIDTH */}
         <div className="fixed inset-0 pointer-events-none z-0">
           {/* Aurora gradients with slow, smooth animations */}
@@ -134,16 +134,16 @@ const Hero = () => {
         </div>
         
         {/* Main content container - restored minimal top padding */}
-        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 pt-0 pb-4 sm:pb-6 lg:pb-8">
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 pt-0 pb-0 sm:pb-1.5 lg:pb-2">
           <div className="grid lg:grid-cols-[1fr_1.2fr] gap-8 xl:gap-16 items-center">
             
             {/* Left Column - Content */}
-            <div className="space-y-8 lg:pl-8 relative z-20">
+            <div className="space-y-6 lg:space-y-7 lg:pl-8 relative z-20">
               {/* Badge */}
               <div className="animate-fade-in-up">
                 <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white border border-white/20 backdrop-blur-sm">
                   <span className="w-2 h-2 bg-white rounded-full animate-pulse mr-2" />
-                  Subnational forecasting, re-imagined
+                  economic forecast
                 </span>
               </div>
               
@@ -184,18 +184,17 @@ const Hero = () => {
                   variant="hero" 
                   size="xl"
                   onClick={() => setShowEarlyAccess(true)}
-                  className="group relative overflow-hidden transform transition-all hover:scale-105 hover:shadow-2xl"
+                  className="relative overflow-hidden group text-base sm:text-lg px-6 sm:px-7 py-3 sm:py-4 h-auto transition-all duration-300 hover:shadow-2xl"
                 >
                   <span className="relative z-10">Get Early Access</span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-brand-3 to-brand-4 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-1000" />
-                  </div>
+                  {/* Match navbar hover: solid gradient reveal + sweeping sheen */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 </Button>
               </div>
               
               {/* Live Metrics */}
-              <div className="animate-fade-in-up animation-delay-400">
+              <div className="animate-fade-in-up animation-delay-400 mb-2 lg:mb-3">
                 <div className="flex items-center gap-8 relative">
                   {/* Scanning line effect */}
                   <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -204,17 +203,17 @@ const Hero = () => {
                   
                   <div className="space-y-1 group cursor-pointer transform transition-all hover:scale-110">
                     <div className="text-3xl font-bold text-gradient tabular-nums relative">
-                      {counters.regions}
+                      {counters.regions.toLocaleString()}+
                       <div className="absolute -inset-2 bg-brand-3/10 rounded-lg scale-0 group-hover:scale-100 transition-transform -z-10" />
                     </div>
-                    <div className="text-xs text-ink-dim uppercase tracking-wider">UK Regions</div>
+                    <div className="text-xs text-ink-dim uppercase tracking-wider">UK regions</div>
                   </div>
                   
                   <div className="h-12 w-px bg-gradient-to-b from-transparent via-ink-dim/20 to-transparent animate-pulse-slow" />
                   
                   <div className="space-y-1 group cursor-pointer transform transition-all hover:scale-110">
                     <div className="text-3xl font-bold text-gradient tabular-nums relative">
-                      {counters.indicators}+
+                      {counters.indicators.toLocaleString()}+
                       <div className="absolute -inset-2 bg-brand-4/10 rounded-lg scale-0 group-hover:scale-100 transition-transform -z-10" />
                     </div>
                     <div className="text-xs text-ink-dim uppercase tracking-wider">Indicators</div>

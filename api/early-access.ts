@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
+import 'dotenv/config';
 
 
 // ✅ Supabase service-role client (server-side only)

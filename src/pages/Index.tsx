@@ -2,7 +2,7 @@ import React from 'react';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import ParallaxTextReveal from '@/components/ParallaxTextReveal';
-import ValueProps from '@/components/ValueProps';
+import ProductStage from '@/components/ProductStage';
 import Footer from '@/components/Footer';
 import BigCursor from '@/components/BigCursor';
 
@@ -14,7 +14,7 @@ const Index = () => {
       <main>
         <Hero />
         <ParallaxTextReveal />
-        <ValueProps />
+        <ProductStage />
       </main>
       <Footer />
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EarlyAccessForm } from "@/components/early-access-form";
@@ -8,6 +8,53 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 export default function DashboardProof() {
   const [open, setOpen] = React.useState(false);
+  const [typedText, setTypedText] = useState('');
+  const [textVisible, setTextVisible] = useState(false);
+  const [hasTyped, setHasTyped] = useState(false);
+  const sentenceRef = useRef<HTMLParagraphElement>(null);
+  const sentence =
+    "The first forecasting tool where the refresh cycle matches the speed of your decisions.";
+
+  // Trigger visibility on scroll
+  useEffect(() => {
+    const el = sentenceRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setTextVisible(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Typewriter once visible
+  useEffect(() => {
+    if (!textVisible || hasTyped) return;
+    let index = 0;
+    let timer: NodeJS.Timeout;
+
+    const type = () => {
+      setTypedText(sentence.slice(0, index + 1));
+      index += 1;
+      if (index < sentence.length) {
+        timer = setTimeout(type, 28);
+      } else {
+        setHasTyped(true);
+      }
+    };
+
+    timer = setTimeout(type, 160);
+    return () => clearTimeout(timer);
+  }, [textVisible, hasTyped, sentence]);
   
   return (
     <section
@@ -119,8 +166,17 @@ export default function DashboardProof() {
 
         {/* Key positioning statement - BIG and below bullets */}
         <div className="text-center mt-10 px-4 sm:px-6 lg:px-0">
-          <p className="text-xl sm:text-2xl lg:text-3xl font-semibold text-ink">
-            The first forecasting tool where the refresh cycle matches the speed of your decisions.
+          <p
+            ref={sentenceRef}
+            className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-ink transition-all duration-500"
+            style={{
+              opacity: textVisible ? 1 : 0,
+              transform: textVisible ? 'translateY(0)' : 'translateY(12px)',
+              whiteSpace: 'normal',
+            }}
+            aria-label={sentence}
+          >
+            {textVisible ? typedText : ''}
           </p>
         </div>
 

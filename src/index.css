@@ -324,6 +324,84 @@
   color: hsl(var(--ink));
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRODUCT STAGE ANIMATIONS - Hotspots & Scroll Effects
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes hotspot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  75%, 100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes hotspot-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-200%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+.animate-hotspot-ping {
+  animation: hotspot-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-hotspot-ring {
+  animation: hotspot-ring 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-hotspot-float {
+  animation: hotspot-float 6s ease-in-out infinite;
+}
+
+@keyframes hotspot-float {
+  0% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-hotspot-ping,
+  .animate-hotspot-ring,
+  .animate-shimmer {
+    animation: none;
+  }
+  
+  /* Disable scroll-driven transforms */
+  [style*="transform: scale"],
+  [style*="translateY"] {
+    transform: none !important;
+  }
+}
+
 /* Focus-visible states for accessibility + style */
 *:focus-visible {
   outline: 2px solid hsl(283 92% 38% / 0.5);
@@ -338,4 +416,78 @@ html, body {
 [data-big-cursor="true"],
 [data-big-cursor="true"] * {
   cursor: none !important;
+}
+
+/* ========================================
+   Product Stage - Scroll-driven animations
+   ======================================== */
+
+/* Hotspot pulse animation */
+@keyframes hotspot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(111, 255, 233, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(111, 255, 233, 0);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes hotspot-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(111, 255, 233, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(111, 255, 233, 0.6));
+  }
+}
+
+.hotspot-pulse {
+  animation: hotspot-pulse 2.5s ease-in-out infinite;
+}
+
+.hotspot-glow {
+  animation: hotspot-glow 3s ease-in-out infinite;
+}
+
+/* Stage shimmer effect */
+@keyframes stage-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.stage-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: stage-shimmer 8s ease-in-out infinite;
+}
+
+/* Reduced motion: disable all scroll-driven animations */
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-pulse,
+  .hotspot-glow,
+  .stage-shimmer {
+    animation: none;
+  }
+  
+  /* Override inline transforms for product stage */
+  #product-stage [style*="transform"] {
+    transform: none !important;
+    transition: none !important;
+  }
+  
+  #product-stage [style*="opacity"] {
+    opacity: 1 !important;
+    transition: none !important;
+  }
 }
