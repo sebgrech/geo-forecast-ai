@@ -143,7 +143,7 @@ const Hero = () => {
               <div className="animate-fade-in-up">
                 <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white border border-white/20 backdrop-blur-sm">
                   <span className="w-2 h-2 bg-white rounded-full animate-pulse mr-2" />
-                  economic forecast
+                  Economic forecasting. Reimagined.
                 </span>
               </div>
               
