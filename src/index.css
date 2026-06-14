@@ -367,22 +367,6 @@
   animation: hotspot-ring 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-.animate-hotspot-float {
-  animation: hotspot-float 6s ease-in-out infinite;
-}
-
-@keyframes hotspot-float {
-  0% {
-    transform: translateY(-4px);
-  }
-  50% {
-    transform: translateY(4px);
-  }
-  100% {
-    transform: translateY(-4px);
-  }
-}
-
 .animate-shimmer {
   animation: shimmer 3s ease-in-out infinite;
 }

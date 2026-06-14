@@ -37,8 +37,8 @@ const hotspots: Hotspot[] = [
   },
   { 
     id: 'controls', 
-    x: '32%', 
-    y: '44%', 
+    x: '25%', 
+    y: '8%', 
     label: 'Time Machine Controls', 
     description: 'Scrub through historical data or forecasts to 2050. Compare baseline vs growth scenarios.' 
   },
@@ -91,7 +91,7 @@ export default function ProductStage() {
       <section
         ref={sectionRef}
         id="product-stage"
-        className="relative pt-18 pb-16 lg:pt-20 lg:pb-18 bg-gradient-to-b from-bg-navy/95 via-bg-navy to-bg-navy overflow-visible"
+        className="relative py-20 lg:py-28 bg-gradient-to-b from-bg-navy/95 via-bg-navy to-bg-navy overflow-visible"
       >
         {/* Aurora background layer */}
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -111,13 +111,17 @@ export default function ProductStage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           {/* Header */}
-          <div className="text-center mb-8 lg:mb-10">
+          <div className="text-center mb-12 lg:mb-16">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 text-ink-dim border border-white/10 mb-5 backdrop-blur-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-3 animate-pulse" />
+              Preview — Early Access
+            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-ink leading-[1.1]">
-              The dashboard for
+              The API for
               <span className="block mt-1 text-gradient">high-stakes calls</span>
             </h2>
             <p className="mt-5 text-base sm:text-lg lg:text-xl body-copy mx-auto max-w-2xl">
-              Decision-ready regional forecasts — one screen, explainable, export-ready.
+              Decision-ready regional forecasts, one screen, explainable, export-ready.
             </p>
           </div>
 
@@ -183,19 +187,16 @@ export default function ProductStage() {
                         >
                           {/* Outer pulse ring */}
                           <span 
-                            className="absolute inset-0 rounded-full bg-white/20 animate-hotspot-ping animate-hotspot-float"
+                            className="absolute inset-0 rounded-full bg-white/20 animate-hotspot-ping"
                             style={{ animationDelay: `${index * 200}ms` }}
                           />
                           {/* Inner pulse ring */}
                           <span 
-                            className="absolute -inset-1 rounded-full border border-white/30 animate-hotspot-ring animate-hotspot-float"
+                            className="absolute -inset-1 rounded-full border border-white/30 animate-hotspot-ring"
                             style={{ animationDelay: `${index * 200 + 100}ms` }}
                           />
                           {/* Core dot */}
-                          <span 
-                            className="relative flex h-3.5 w-3.5 sm:h-4 sm:w-4 animate-hotspot-float" 
-                            style={{ animationDelay: `${index * 200 + 150}ms` }}
-                          >
+                          <span className="relative flex h-3.5 w-3.5 sm:h-4 sm:w-4">
                             <span className="absolute inset-0 rounded-full bg-white shadow-lg shadow-white/30 group-hover:bg-brand-3 group-hover:shadow-brand-3/50 transition-all duration-300" />
                           </span>
                         </button>
@@ -231,8 +232,8 @@ export default function ProductStage() {
             }}
           >
             {[
-              { metric: '600+', label: 'UK regions' },
-              { metric: '5,000+', label: 'Indicators' },
+              { metric: '12', label: 'UK regions' },
+              { metric: '500+', label: 'Indicators' },
               { metric: '2050', label: 'Forecast horizon' },
             ].map((item, i) => (
               <div 
