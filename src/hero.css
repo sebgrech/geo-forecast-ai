@@ -123,12 +123,8 @@
 }
 
 @keyframes blink {
-  0%, 50% { 
-    opacity: 1; 
-  }
-  51%, 100% { 
-    opacity: 0; 
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 @keyframes fade-in-up {
@@ -198,8 +194,8 @@
   animation: scan 8s linear infinite; 
 }
 
-.animate-blink { 
-  animation: blink 1s infinite; 
+.animate-blink {
+  animation: blink 0.85s ease-in-out infinite;
 }
 
 .animate-fade-in-up {

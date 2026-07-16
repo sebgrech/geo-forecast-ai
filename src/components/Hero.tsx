@@ -10,66 +10,74 @@ const Hero = () => {
   const [typedText, setTypedText] = useState('');
   const [wordIndex, setWordIndex] = useState(0);
   const [showEarlyAccess, setShowEarlyAccess] = useState(false);
-  
-  const words = ['economic', 'demographic', 'income', 'population', 'GVA'];
-  const currentWord = words[wordIndex % words.length];
+  const [cursorBlinking, setCursorBlinking] = useState(true);
+
+  const words = ['underwriting', 'appraisals', 'investor reporting', 'site selection', 'evidence bases'];
+  const longestWord = 'investor reporting'.length;
 
   // Animated counter for metrics
   const [counters, setCounters] = useState({ regions: 0, indicators: 0 });
-  
+
   useEffect(() => {
     const timer = setTimeout(() => {
       const interval = setInterval(() => {
         setCounters(prev => ({
-          regions: Math.min(prev.regions + 1, 12),
-          indicators: Math.min(prev.indicators + 50, 500)
+          regions: Math.min(prev.regions + 5, 361),
+          indicators: Math.min(prev.indicators + 1, 40)
         }));
-      }, 50);
-      
+      }, 20);
+
       return () => clearInterval(interval);
     }, 1000);
-    
+
     return () => clearTimeout(timer);
   }, []);
 
-  // Rotating typewriter effect
+  // Rotating typewriter — bell-curve timing, space-aware pauses, cursor blinks only when idle
   useEffect(() => {
     let charIndex = 0;
     let isDeleting = false;
     let timeout;
 
+    const bell = () => (Math.random() + Math.random()) / 2;
+
     const type = () => {
-      const currentFullWord = words[wordIndex % words.length];
-      
+      const currentPhrase = words[wordIndex % words.length];
+
       if (!isDeleting) {
-        // Typing
-        if (charIndex <= currentFullWord.length) {
-          setTypedText(currentFullWord.slice(0, charIndex));
+        if (charIndex <= currentPhrase.length) {
+          setCursorBlinking(false);
+          setTypedText(currentPhrase.slice(0, charIndex));
+          const ch = currentPhrase[charIndex - 1];
           charIndex++;
-          timeout = setTimeout(type, 100);
+          const base = bell() * 80 + 50;
+          const spaceDelay = ch === ' ' ? bell() * 60 + 40 : 0;
+          const hesitate = Math.random() < 0.07 ? bell() * 120 + 80 : 0;
+          timeout = setTimeout(type, base + spaceDelay + hesitate);
         } else {
-          // Finished typing, wait then start deleting
+          setCursorBlinking(true);
           timeout = setTimeout(() => {
             isDeleting = true;
+            setCursorBlinking(false);
             type();
-          }, 2000);
+          }, 1800 + Math.random() * 700);
         }
       } else {
-        // Deleting
         if (charIndex > 0) {
           charIndex--;
-          setTypedText(currentFullWord.slice(0, charIndex));
-          timeout = setTimeout(type, 50);
+          setTypedText(currentPhrase.slice(0, charIndex));
+          timeout = setTimeout(type, 22 + Math.random() * 18);
         } else {
-          // Finished deleting, move to next word
           isDeleting = false;
+          setCursorBlinking(true);
           setWordIndex(prev => prev + 1);
-          timeout = setTimeout(type, 500);
+          timeout = setTimeout(type, 300 + Math.random() * 150);
         }
       }
     };
 
-    timeout = setTimeout(type, 1000);
+    setCursorBlinking(true);
+    timeout = setTimeout(type, 600);
 
     return () => clearTimeout(timeout);
   }, [wordIndex]);
@@ -150,38 +158,35 @@ const Hero = () => {
               {/* Main heading */}
               <div className="animate-fade-in-up animation-delay-100 mt-3 sm:mt-2 lg:mt-0">
                 <h1 className="text-5xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-7xl font-bold leading-[1.1] tracking-tight">
-                  <span className="block mt-2">Smarter</span>
-                  <span className="block">
-                    <span className="relative inline-block min-w-[200px] lg:min-w-[280px]">
-                      <span className="text-white">
-                        {typedText}
-                        <span className="animate-blink ml-1">|</span>
-                      </span>
-                      <span className="absolute bottom-0 left-0 h-0.5 bg-white transition-all duration-300" 
-                            style={{ width: `${(typedText.length / 11) * 100}%` }} />
+                  <span className="block mt-2 text-white">Forward economic data</span>
+                  <span className="block pb-3">
+                    <span className="text-ink-dim">for </span>
+                    <span className="relative inline-block overflow-visible">
+                      <span className="text-gradient">{typedText}</span>
+                      <span
+                        className={`text-white ${cursorBlinking ? 'animate-blink' : 'opacity-100'}`}
+                        style={{ WebkitTextFillColor: 'white' }}
+                      >|</span>
+                      <span
+                        className="absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-brand-3 to-brand-4 transition-all duration-200"
+                        style={{ width: typedText.length > 0 ? '100%' : '0%' }}
+                      />
                     </span>
-                    <span className="text-gradient ml-2">forecasts</span>
-                  </span>
-                  <span className="block text-ink-dim text-4xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-6xl mt-2">
-                    Built for decision-makers.
                   </span>
                 </h1>
               </div>
-              
+
               {/* Description */}
               <div className="animate-fade-in-up animation-delay-200">
                 <p className="text-xl xl:text-2xl body-copy">
-                  Historical data and forecasts for countries, regions and cities.
-                  <span className="text-ink font-medium"> Faster to update</span>,
-                  <span className="text-ink font-medium"> easier to use</span>,
-                  <span className="text-ink font-medium"> built for high-stakes calls</span>.
+                  Incomes, employment, rents, supply. Every UK local authority, down to neighbourhood level. Forecasts to 2050, reconciled to macro totals, refreshed weekly.
                 </p>
               </div>
-              
+
               {/* CTA Button */}
               <div className="animate-fade-in-up animation-delay-300">
-                <Button 
-                  variant="hero" 
+                <Button
+                  variant="hero"
                   size="xl"
                   onClick={() => setShowEarlyAccess(true)}
                   className="group relative overflow-hidden transform transition-all hover:scale-105 hover:shadow-2xl"
@@ -193,7 +198,7 @@ const Hero = () => {
                   </div>
                 </Button>
               </div>
-              
+
               {/* Live Metrics */}
               <div className="animate-fade-in-up animation-delay-400">
                 <div className="flex items-center gap-8 relative">
@@ -201,17 +206,17 @@ const Hero = () => {
                   <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     <div className="absolute h-full w-px bg-gradient-to-b from-transparent via-brand-3/50 to-transparent animate-scan" />
                   </div>
-                  
+
                   <div className="space-y-1 group cursor-pointer transform transition-all hover:scale-110">
                     <div className="text-3xl font-bold text-gradient tabular-nums relative">
                       {counters.regions}
                       <div className="absolute -inset-2 bg-brand-3/10 rounded-lg scale-0 group-hover:scale-100 transition-transform -z-10" />
                     </div>
-                    <div className="text-xs text-ink-dim uppercase tracking-wider">UK Regions</div>
+                    <div className="text-xs text-ink-dim uppercase tracking-wider">Local Authorities</div>
                   </div>
-                  
+
                   <div className="h-12 w-px bg-gradient-to-b from-transparent via-ink-dim/20 to-transparent animate-pulse-slow" />
-                  
+
                   <div className="space-y-1 group cursor-pointer transform transition-all hover:scale-110">
                     <div className="text-3xl font-bold text-gradient tabular-nums relative">
                       {counters.indicators}+
@@ -219,9 +224,9 @@ const Hero = () => {
                     </div>
                     <div className="text-xs text-ink-dim uppercase tracking-wider">Indicators</div>
                   </div>
-                  
+
                   <div className="h-12 w-px bg-gradient-to-b from-transparent via-ink-dim/20 to-transparent animate-pulse-slow animation-delay-200" />
-                  
+
                   <div className="space-y-1 group cursor-pointer transform transition-all hover:scale-110">
                     <div className="text-3xl font-bold text-gradient relative">
                       2050

@@ -22,7 +22,7 @@ const Pricing = () => {
       description: "Advanced analytics and collaboration features",
       features: [
         "All UK regions",
-        "500+ indicators",
+        "40+ indicators",
         "Real-time updates", 
         "API access",
         "Team collaboration",

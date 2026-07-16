@@ -114,14 +114,14 @@ export default function ProductStage() {
           <div className="text-center mb-12 lg:mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 text-ink-dim border border-white/10 mb-5 backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-3 animate-pulse" />
-              Preview — Early Access
+              Live data · Updated weekly
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-ink leading-[1.1]">
-              The API for
-              <span className="block mt-1 text-gradient">high-stakes calls</span>
+              The economic API for
+              <span className="block mt-1 text-gradient">every local authority</span>
             </h2>
             <p className="mt-5 text-base sm:text-lg lg:text-xl body-copy mx-auto max-w-2xl">
-              Decision-ready regional forecasts, one screen, explainable, export-ready.
+              Explainable regional forecasts, API-ready and export-ready.
             </p>
           </div>
 
@@ -232,9 +232,9 @@ export default function ProductStage() {
             }}
           >
             {[
-              { metric: '12', label: 'UK regions' },
-              { metric: '500+', label: 'Indicators' },
+              { metric: '361', label: 'Local authorities' },
               { metric: '2050', label: 'Forecast horizon' },
+              { metric: 'Weekly', label: 'Refresh cadence' },
             ].map((item, i) => (
               <div 
                 key={item.label} 
@@ -261,11 +261,11 @@ export default function ProductStage() {
             }}
           >
             <p className="text-lg sm:text-xl lg:text-2xl font-medium text-ink max-w-3xl mx-auto leading-relaxed">
-              The first forecasting tool where the refresh cycle 
-              <span className="text-gradient font-semibold"> matches the speed of your decisions</span>.
+              The only forecasting layer that refreshes when the data does —
+              <span className="text-gradient font-semibold"> weekly, on ONS publication</span>.
             </p>
-            
-            <Button 
+
+            <Button
               size="lg"
               onClick={() => setShowEarlyAccess(true)}
               className="mt-8 px-8 py-3 bg-white text-bg-navy font-semibold rounded-lg hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-white/10 hover:scale-105 active:scale-[0.98]"

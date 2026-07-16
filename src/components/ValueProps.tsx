@@ -27,10 +27,10 @@ export default function DashboardProof() {
         {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-ink">
-            The dashboard for high-stakes calls
+            The data layer for UK real assets
           </h2>
           <p className="mt-4 text-lg body-copy mx-auto">
-            Decision-ready regional forecasts — one screen, live, explainable.
+            361 local authorities, down to neighbourhood level. Live, explainable, API-ready.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export default function DashboardProof() {
         {/* Key positioning statement - BIG and below bullets */}
         <div className="text-center mt-10 px-4 sm:px-6 lg:px-0">
           <p className="text-xl sm:text-2xl lg:text-3xl font-semibold text-ink">
-            The first forecasting tool where the refresh cycle matches the speed of your decisions.
+            The only forecasting layer that refreshes when the data does — weekly, on ONS publication.
           </p>
         </div>
 
