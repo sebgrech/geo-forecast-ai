@@ -25,37 +25,37 @@ const Footer = () => {
           
           {/* Updated tagline */}
           <p className="text-sm body-copy">
-            Faster, clearer forecasts for regions and cities — powered by live data & AI
+            Faster, clearer forecasts for regions and cities, powered by live data and AI
           </p>
-          
+
           {/* Minimal links - just essentials */}
           <div className="flex items-center space-x-8 text-sm">
-            <a 
-              href="mailto:hello@regioniq.com"
+            <a
+              href="mailto:hello@regioniq.io"
               className="text-ink-dim hover:text-white transition-colors duration-300"
             >
               Contact
             </a>
             <span className="text-white/20">•</span>
-            <a 
-              href="#"
+            <a
+              href="/privacy"
               className="text-ink-dim hover:text-white transition-colors duration-300"
             >
               Privacy
             </a>
             <span className="text-white/20">•</span>
-            <a 
-              href="#"
+            <a
+              href="/terms"
               className="text-ink-dim hover:text-white transition-colors duration-300"
             >
               Terms
             </a>
           </div>
-          
+
           {/* Copyright */}
           <div className="pt-6 border-t border-white/5 w-full">
             <p className="text-ink-dim text-xs">
-              © 2025 RegionIQ Ltd. All rights reserved.
+              © {new Date().getFullYear()} RegionIQ Ltd. All rights reserved.
             </p>
           </div>
         </div>
