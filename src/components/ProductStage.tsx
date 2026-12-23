@@ -29,13 +29,6 @@ const hotspots: Hotspot[] = [
     description: 'Click any region to drill into local forecasts. Toggle between value and growth views.' 
   },
   { 
-    id: 'ai', 
-    x: '50%', 
-    y: '78%', 
-    label: 'AI-Generated Analysis', 
-    description: 'Board-ready narratives generated in seconds. Ask follow-up questions for deeper insights.' 
-  },
-  { 
     id: 'controls', 
     x: '25%', 
     y: '8%', 
@@ -160,7 +153,7 @@ export default function ProductStage() {
                   <source media="(min-width: 768px)" srcSet="/dashboardupdated.png" />
                   <img
                     src="/dashboard-mobile.png"
-                    alt="RegionIQ dashboard showing UK regional economic forecasts with AI-generated analysis"
+                    alt="RegionIQ dashboard showing UK local economic forecasts"
                     className="w-full h-auto relative z-10"
                     loading="lazy"
                     decoding="async"
@@ -261,8 +254,7 @@ export default function ProductStage() {
             }}
           >
             <p className="text-lg sm:text-xl lg:text-2xl font-medium text-ink max-w-3xl mx-auto leading-relaxed">
-              The only forecasting layer that refreshes when the data does —
-              <span className="text-gradient font-semibold"> weekly, on ONS publication</span>.
+              Forecasts rebuilt <span className="text-gradient font-semibold">every week</span> from the latest official data.
             </p>
 
             <Button

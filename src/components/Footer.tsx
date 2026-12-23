@@ -25,7 +25,7 @@ const Footer = () => {
           
           {/* Updated tagline */}
           <p className="text-sm body-copy">
-            Faster, clearer forecasts for regions and cities, powered by live data and AI
+            Local economic forecasts for every UK local authority.
           </p>
 
           {/* Minimal links - just essentials */}
