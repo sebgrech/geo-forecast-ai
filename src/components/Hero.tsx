@@ -12,8 +12,8 @@ const Hero = () => {
   const [showEarlyAccess, setShowEarlyAccess] = useState(false);
   const [cursorBlinking, setCursorBlinking] = useState(true);
 
-  const words = ['underwriting', 'appraisals', 'investor reporting', 'site selection', 'evidence bases'];
-  const longestWord = 'investor reporting'.length;
+  const words = ['housing need', 'employment land', 'property research'];
+  const longestWord = 'property research'.length;
 
   // Animated counter for metrics
   const [counters, setCounters] = useState({ regions: 0, indicators: 0 });
@@ -147,18 +147,10 @@ const Hero = () => {
             
             {/* Left Column - Content */}
             <div className="space-y-8 lg:pl-8 relative z-20">
-              {/* Badge */}
-              <div className="animate-fade-in-up">
-                <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white border border-white/20 backdrop-blur-sm">
-                  <span className="w-2 h-2 bg-white rounded-full animate-pulse mr-2" />
-                  Subnational forecasting, re-imagined
-                </span>
-              </div>
-              
               {/* Main heading */}
               <div className="animate-fade-in-up animation-delay-100 mt-3 sm:mt-2 lg:mt-0">
                 <h1 className="text-5xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-7xl font-bold leading-[1.1] tracking-tight">
-                  <span className="block mt-2 text-white">Forward economic data</span>
+                  <span className="block mt-2 text-white">Local economic forecasts</span>
                   <span className="block pb-3">
                     <span className="text-ink-dim">for </span>
                     <span className="relative inline-block overflow-visible">
